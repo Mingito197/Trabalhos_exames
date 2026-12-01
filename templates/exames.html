@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Exames</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <h2>Exames</h2>
+
+    <a href="/adicionar_exame"
+       class="btn btn-success mb-3">
+       Adicionar Exame
+    </a>
+
+    <a href="/dashboard"
+       class="btn btn-secondary mb-3">
+       Voltar
+    </a>
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Data/Hora Início</th>
+            <th>Duração</th>
+            <th>Criado Por</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        {% for exame in exames %}
+        <tr>
+
+            <td>{{ exame.id }}</td>
+            <td>{{ exame.titulo }}</td>
+            <td>{{ exame.data_hora_inicio }}</td>
+            <td>{{ exame.duracao_minutos }}</td>
+            <td>{{ exame.criado_por }}</td>
+
+            <td>
+                <a href="/apagar_exame/{{ exame.id }}"
+                   class="btn btn-danger btn-sm">
+                   Remover
+                </a>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>
