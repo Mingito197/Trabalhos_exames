@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Relatorio de notas por aluno</h1>
+<table>
+    <thead><tr><th>Numero</th><th>Aluno</th><th>Provas realizadas</th><th>Media</th></tr></thead>
+    <tbody>
+    {% for aluno in alunos %}
+    <tr><td>{{ aluno.numero_aluno }}</td><td>{{ aluno.nome }}</td><td>{{ aluno.provas }}</td><td>{{ aluno.media }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

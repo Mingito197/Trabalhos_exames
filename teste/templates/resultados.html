@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Submissoes e resultados</h1>
+<table>
+    <thead><tr><th>Aluno</th><th>Exame</th><th>Data</th><th>Pontuacao</th><th>Estado</th><th>Detalhe</th></tr></thead>
+    <tbody>
+    {% for item in relatorio %}
+    <tr>
+        <td>{{ item.aluno_nome }}</td><td>{{ item.exame_titulo }}</td><td>{{ item.data_submissao }}</td>
+        <td>{{ item.pontuacao_total }}</td><td>{{ item.estado }}</td>
+        <td><a href="{{ url_for('resultado', submissao_id=item.id) }}">Ver</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">Ainda nao existem submissoes.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

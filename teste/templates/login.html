@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Entrar{% endblock %}
+{% block content %}
+<section class="card login-card">
+    <h1>Plataforma de Gestao de Exames</h1>
+    <form method="post">
+        <label>Utilizador
+            <input name="username" required autocomplete="username">
+        </label>
+        <label>Palavra-passe
+            <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit">Entrar</button>
+    </form>
+    <p class="hint">Admin: <b>admin / admin123</b><br>Operador: <b>operador / operador123</b></p>
+</section>
+{% endblock %}
