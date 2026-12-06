@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card form-card">
+    <h1>{{ exame.titulo }}</h1>
+    <p><strong>Duracao:</strong> {{ exame.duracao_minutos }} minutos</p>
+    <form method="post">
+        <label>Aluno
+            <select name="aluno_id" required>
+                <option value="">Selecione...</option>
+                {% for aluno in alunos %}<option value="{{ aluno.id }}">{{ aluno.numero_aluno }} - {{ aluno.nome }}</option>{% endfor %}
+            </select>
+        </label>
+        {% for questao in questoes %}
+        <fieldset>
+            <legend>{{ loop.index }}. {{ questao.texto }} ({{ questao.pontuacao }} pontos)</legend>
+            {% if questao.tipo == 'multipla-escolha' or questao.tipo == 'verdadeiro-falso' %}
+                {% for opcao in questao.opcoes %}
+                <label class="option"><input type="radio" name="resposta_{{ questao.id }}" value="{{ opcao }}" required> {{ opcao }}</label>
+                {% endfor %}
+            {% else %}
+                <textarea name="resposta_{{ questao.id }}" placeholder="Resposta dissertativa"></textarea>
+            {% endif %}
+        </fieldset>
+        {% else %}
+        <p>Este exame nao tem questoes.</p>
+        {% endfor %}
+        <button type="submit">Submeter respostas</button>
+    </form>
+</section>
+{% endblock %}
